@@ -1,13 +1,13 @@
 package common;
 
-import com.sun.net.httpserver.HttpExchange;
-import com.sun.net.httpserver.HttpServer;
-
 import java.io.IOException;
 import java.net.InetSocketAddress;
 import java.nio.charset.StandardCharsets;
 import java.util.Map;
 import java.util.concurrent.Executors;
+
+import com.sun.net.httpserver.HttpExchange;
+import com.sun.net.httpserver.HttpServer;
 
 public final class WeatherServiceSupport {
     private WeatherServiceSupport() {}
@@ -39,7 +39,7 @@ public final class WeatherServiceSupport {
             respond(exchange, 404, Map.of("error", "No se encontró la ciudad. Prueba con otro nombre."));
         } catch (Exception e) {
             System.err.println("Error en " + name + ": " + e.getMessage());
-            respond(exchange, 502, Map.of("error", "No se pudieron consultar los datos meteorológicos. Inténtalo de nuevo."));
+            respond(exchange, 502, Map.of("error", "No se pudieron consultar los datos meteorológicos. Inténtalo de nuevo más tarde."));
         }
     }
 
